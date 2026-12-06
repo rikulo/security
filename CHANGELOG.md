@@ -1,5 +1,9 @@
 # CHANGES
 
+**2.5.3**
+
+* Security: `Security.setLogin` (with `resetSession`, the default) logs out the user who is still signed in, as `login` does. Previously the new session kept that user's attributes, so the user logging in inherited them.
+
 **2.5.2**
 
 * Security: `Security.logout` now revokes the remember-me credential via `RememberMe.save(connect, user, false)`. Previously logout cleared the session but left the persistent cookie/token valid, so `filter` could silently re-authenticate the user from it on the next request.

@@ -146,6 +146,11 @@ class _Security<User> implements Security<User> {
     final req = connect.request;
     var session = req.session;
     if (resetSession) {
+      //Log out whoever is signed in (as [login] does), so only an anonymous
+      //session's attributes are copied to [user] below
+      if (currentUser<User>(session) != null)
+        await logout(connect, redirect: false);
+
       final backup = HashMap<String, dynamic>.from(
           session..remove(_attrRememberUri));
       session.destroy();

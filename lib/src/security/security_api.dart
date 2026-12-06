@@ -158,6 +158,9 @@ abstract class Security<User> {
   /// * It returns a [Future] object (never null) to indicate when it completes.
   /// * [resetSession] - whether to re-create another session to replace the
   /// current one. By default, it is true for session fixation attack protection.
+  /// The new session keeps the current one's attributes. If someone is
+  /// signed in, they are logged out first ([logout]), so only an anonymous
+  /// session's attributes are kept.
   /// * [onLogin] - whether to call the onLogin callback. Default: true.
   Future setLogin(HttpConnect connect, User user, {bool? rememberMe,
       bool resetSession = true, bool onLogin = true});
